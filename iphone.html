@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إكسسوارات الآيفون</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="menu-btn" onclick="toggleMenu()">
+    <span>☰</span>
+    <p data-ar="القائمة" data-en="Menu">القائمة</p>
+  </div>
+
+  <h1 class="logo" data-ar="إكسسوارات الآيفون" data-en="iPhone Accessories">إكسسوارات الآيفون</h1>
+
+  <div class="header-actions">
+    <button class="settings-btn" onclick="toggleSettings()">⚙️</button>
+    <a href="cart.html" class="cart-icon">🛒<span id="cart-count">0</span></a>
+  </div>
+</header>
+
+<div class="side-menu" id="sideMenu">
+  <button class="close-btn" onclick="toggleMenu()">×</button>
+  <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+  <a href="beauty.html" data-ar="المواد الغذائية " data-en="Beauty & Perfumes"> المواد الغذائية  </a>
+  <a href="watches.html" data-ar="الخضار والفواكة" data-en="Watches">الخضار والفواكة </a>
+  <a href="computer.html" data-ar=" السناكات والمشروبات" data-en=" السناكات والمشروبات "> </a>
+  <a href="iphone.html" data-ar=" مجمدات" data-en="مجمدات  "> </a>
+  <a href="tv.html" data-ar=" منتجات التنظيف" data-en="TVs & Entertainment">منتجات التنظيف \</a>
+  <a href="care.html" data-ar="  العناية الشخصية " data-en="Personal Care">العناية الشخصية  </a>
+  <a href="emergency.html" data-ar="  منتجات طارئة  " data-en="Personal Care"> منتجات طارئة  </a>
+</div>
+
+<div class="settings-menu" id="settingsMenu">
+  <button class="close-btn" onclick="toggleSettings()">×</button>
+
+  <h2 data-ar="الإعدادات" data-en="Settings">الإعدادات</h2>
+
+  <label data-ar="اللغة" data-en="Language">اللغة</label>
+  <select onchange="changeLanguage(this.value)">
+    <option value="ar">العربية</option>
+    <option value="en">English</option>
+  </select>
+
+  <label data-ar="المظهر" data-en="Theme">المظهر</label>
+  <button onclick="toggleDarkMode()" data-ar="تبديل الوضع الليلي" data-en="Toggle Dark Mode">تبديل الوضع الليلي</button>
+
+  <label data-ar="حجم الخط" data-en="Font Size">حجم الخط</label>
+  <div class="font-options">
+    <button onclick="setFont('small')" data-ar="صغير" data-en="Small">صغير</button>
+    <button onclick="setFont('normal')" data-ar="عادي" data-en="Normal">عادي</button>
+    <button onclick="setFont('large')" data-ar="كبير" data-en="Large">كبير</button>
+  </div>
+</div>
+
+<section class="category">
+  <h2 data-ar="منتجات إكسسوارات الآيفون" data-en="iPhone Accessories Products">منتجات إكسسوارات الآيفون</h2>
+
+  <div class="product-grid">
+
+    <div class="product-card">
+      <img src="كفر.png" alt="كفر آيفون">
+      <h3 data-ar="كفر آيفون" data-en="iPhone Case">كفر آيفون</h3>
+      <p data-ar="حماية قوية وتصميم أنيق" data-en="Strong protection and elegant design">حماية قوية وتصميم أنيق</p>
+      <span data-ar="6 دينار" data-en="6 JD">6 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="شاحن.png" alt="شاحن آيفون">
+      <h3 data-ar="شاحن آيفون" data-en="iPhone Charger">شاحن آيفون</h3>
+      <p data-ar="شحن سريع وآمن" data-en="Fast and safe charging">شحن سريع وآمن</p>
+      <span data-ar="12 دينار" data-en="12 JD">12 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="وصلة.png" alt="وصلة شحن">
+      <h3 data-ar="وصلة شحن" data-en="Charging Cable">وصلة شحن</h3>
+      <p data-ar="جودة ممتازة وسرعة عالية" data-en="Excellent quality and high speed">جودة ممتازة وسرعة عالية</p>
+      <span data-ar="5 دينار" data-en="5 JD">5 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="سماعة.png" alt="سماعة آيفون">
+      <h3 data-ar="سماعة آيفون" data-en="iPhone Earphones">سماعة آيفون</h3>
+      <p data-ar="صوت واضح وجودة عالية" data-en="Clear sound and high quality">صوت واضح وجودة عالية</p>
+      <span data-ar="18 دينار" data-en="18 JD">18 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="حماية شاشة.png" alt="حماية شاشة">
+      <h3 data-ar="حماية شاشة" data-en="Screen Protector">حماية شاشة</h3>
+      <p data-ar="زجاج قوي ضد الخدوش" data-en="Strong glass against scratches">زجاج قوي ضد الخدوش</p>
+      <span data-ar="4 دينار" data-en="4 JD">4 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="حامل موبايل.png" alt="حامل موبايل">
+      <h3 data-ar="حامل موبايل" data-en="Phone Holder">حامل موبايل</h3>
+      <p data-ar="مناسب للسيارة والمكتب" data-en="Suitable for car and desk">مناسب للسيارة والمكتب</p>
+      <span data-ar="8 دينار" data-en="8 JD">8 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="باور بنك.png" alt="باور بنك">
+      <h3 data-ar="باور بنك" data-en="Power Bank">باور بنك</h3>
+      <p data-ar="شحن متنقل بسعة عالية" data-en="Portable charging with high capacity">شحن متنقل بسعة عالية</p>
+      <span data-ar="20 دينار" data-en="20 JD">20 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="شاحن لاسلكي.png" alt="شاحن لاسلكي">
+      <h3 data-ar="شاحن لاسلكي" data-en="Wireless Charger">شاحن لاسلكي</h3>
+      <p data-ar="شحن سهل بدون أسلاك" data-en="Easy charging without cables">شحن سهل بدون أسلاك</p>
+      <span data-ar="15 دينار" data-en="15 JD">15 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="محول ايفون.png" alt="محول آيفون">
+      <h3 data-ar="محول آيفون" data-en="iPhone Adapter">محول آيفون</h3>
+      <p data-ar="محول عملي للاستخدام اليومي" data-en="Practical adapter for daily use">محول عملي للاستخدام اليومي</p>
+      <span data-ar="7 دينار" data-en="7 JD">7 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="حافظة ايربودز.png" alt="حافظة إيربودز">
+      <h3 data-ar="حافظة إيربودز" data-en="AirPods Case">حافظة إيربودز</h3>
+      <p data-ar="حماية أنيقة لسماعاتك" data-en="Stylish protection for your earphones">حماية أنيقة لسماعاتك</p>
+      <span data-ar="6 دينار" data-en="6 JD">6 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+    <div class="product-card">
+      <img src="عطر.png" alt="عطر فاخر">
+      <h3 data-ar="عطر فاخر" data-en="Luxury Perfume">عطر فاخر</h3>
+      <p data-ar="رائحة أنيقة وثابتة" data-en="Elegant and long-lasting scent">رائحة أنيقة وثابتة</p>
+      <span data-ar="25 دينار" data-en="25 JD">25 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="عطر 2.png" alt="عطر نسائي">
+      <h3 data-ar="عطر نسائي" data-en="Women Perfume">عطر نسائي</h3>
+      <p data-ar="رائحة ناعمة ومميزة" data-en="Soft and special scent">رائحة ناعمة ومميزة</p>
+      <span data-ar="20 دينار" data-en="20 JD">20 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="عطر رجالي.png" alt="عطر رجالي">
+      <h3 data-ar="عطر رجالي" data-en="Men Perfume">عطر رجالي</h3>
+      <p data-ar="ثبات طويل ورائحة قوية" data-en="Long-lasting and strong scent">ثبات طويل ورائحة قوية</p>
+      <span data-ar="30دينار" data-en="30 JD">30 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src=" عطر عود.png" alt="عطر عود">
+      <h3 data-ar=" عطر عود رجالي" data-en="Face Cream"> عطر عود رجالي</h3>
+      <p data-ar=" شموخ ورائحة جذابة " data-en="Daily skin hydration">  شموخ ورائحة جذابة </p>
+      <span data-ar="35 دينار" data-en="35 JD">35 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src=" عطر عود 2.png" alt="عطر عود 2 ">
+      <h3 data-ar=" عطر عود نسائي" data-en="Face Wash"> عطر عود نسائي</h3>
+      <p data-ar="  ثبات قوي ورائحة اقوى" data-en="Deep and fresh cleansing">  ثبات قوي ورائحة اقوى</p>
+      <span data-ar="20 دينار" data-en="20 JD">20 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="روج.png" alt="روج">
+      <h3 data-ar="روج" data-en="Lipstick">روج</h3>
+      <p data-ar="ألوان جميلة وثابتة" data-en="Beautiful and lasting colors">ألوان جميلة وثابتة</p>
+      <span data-ar="6 دينار" data-en="6 JD">6 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="ماسكارا.png" alt="ماسكارا">
+      <h3 data-ar="ماسكارا" data-en="Mascara">ماسكارا</h3>
+      <p data-ar="رموش أطول ومظهر جذاب" data-en="Longer lashes and attractive look">رموش أطول ومظهر جذاب</p>
+      <span data-ar="8 دينار" data-en="8 JD">8 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="سلسلة.png" alt="سلسلة">
+      <h3 data-ar=" سلسلة" data-en="Body Mist"> سلسلة</h3>
+      <p data-ar=" روقي ومظهر" data-en="Daily freshness and soft scent"> روقي ومظهر </p>
+      <span data-ar="6 دينار" data-en="6 JD">6 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="ربطة شعر.png" alt="ربطة شعر">
+      <h3 data-ar="ربطة شعر" data-en="Hand Cream">ربطة شعر</h3>
+      <p data-ar="جمال وجذابية" data-en="Softness and moisture">جمال وجذابية</p>
+      <span data-ar="2 دينار" data-en="2 JD">2 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="مزيل مكياج.png" alt="مزيل مكياج">
+      <h3 data-ar="مزيل مكياج" data-en="Makeup Remover">مزيل مكياج</h3>
+      <p data-ar="ينظف البشرة بلطف" data-en="Gently cleans the skin">ينظف البشرة بلطف</p>
+      <span data-ar="7 دينار" data-en="7 JD">7 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p data-ar="© 2026 جميع الحقوق محفوظة - مشروع جامعي" data-en="© 2026 All Rights Reserved - University Project">
+    © 2026 جميع الحقوق محفوظة - مشروع جامعي
+  </p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

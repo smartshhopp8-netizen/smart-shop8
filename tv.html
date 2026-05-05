@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التلفزيونات والترفيه</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="menu-btn" onclick="toggleMenu()">
+    <span>☰</span>
+    <p data-ar="القائمة" data-en="Menu">القائمة</p>
+  </div>
+
+  <h1 class="logo" data-ar="التلفزيونات والترفيه" data-en="TVs & Entertainment">التلفزيونات والترفيه</h1>
+
+  <div class="header-actions">
+    <button class="settings-btn" onclick="toggleSettings()">⚙️</button>
+    <a href="cart.html" class="cart-icon">🛒<span id="cart-count">0</span></a>
+  </div>
+</header>
+
+<div class="side-menu" id="sideMenu">
+  <button class="close-btn" onclick="toggleMenu()">×</button>
+  <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+  <a href="beauty.html" data-ar="المواد الغذائية " data-en="Beauty & Perfumes"> المواد الغذائية  </a>
+  <a href="watches.html" data-ar="الخضار والفواكة" data-en="Watches">الخضار والفواكة </a>
+  <a href="computer.html" data-ar=" السناكات والمشروبات" data-en=" السناكات والمشروبات "> </a>
+  <a href="iphone.html" data-ar=" مجمدات" data-en="مجمدات  "> </a>
+  <a href="tv.html" data-ar=" منتجات التنظيف" data-en="TVs & Entertainment">منتجات التنظيف \</a>
+  <a href="care.html" data-ar="  العناية الشخصية " data-en="Personal Care">العناية الشخصية  </a>
+  <a href="emergency.html" data-ar="  منتجات طارئة  " data-en="Personal Care"> منتجات طارئة  </a>
+</div>
+
+<div class="settings-menu" id="settingsMenu">
+  <button class="close-btn" onclick="toggleSettings()">×</button>
+
+  <h2 data-ar="الإعدادات" data-en="Settings">الإعدادات</h2>
+
+  <label data-ar="اللغة" data-en="Language">اللغة</label>
+  <select onchange="changeLanguage(this.value)">
+    <option value="ar">العربية</option>
+    <option value="en">English</option>
+  </select>
+
+  <label data-ar="المظهر" data-en="Theme">المظهر</label>
+  <button onclick="toggleDarkMode()" data-ar="تبديل الوضع الليلي" data-en="Toggle Dark Mode">تبديل الوضع الليلي</button>
+
+  <label data-ar="حجم الخط" data-en="Font Size">حجم الخط</label>
+  <div class="font-options">
+    <button onclick="setFont('small')" data-ar="صغير" data-en="Small">صغير</button>
+    <button onclick="setFont('normal')" data-ar="عادي" data-en="Normal">عادي</button>
+    <button onclick="setFont('large')" data-ar="كبير" data-en="Large">كبير</button>
+  </div>
+</div>
+
+<section class="category">
+  <h2 data-ar="منتجات التلفزيونات والترفيه" data-en="TVs & Entertainment Products">منتجات التلفزيونات والترفيه</h2>
+
+  <div class="product-grid">
+
+    <div class="product-card">
+      <img src="تلفاز ذكي.png" alt="تلفزيون ذكي">
+      <h3 data-ar="تلفزيون ذكي" data-en="Smart TV">تلفزيون ذكي</h3>
+      <p data-ar="شاشة واضحة وتجربة مشاهدة ممتعة" data-en="Clear display and enjoyable viewing experience">شاشة واضحة وتجربة مشاهدة ممتعة</p>
+      <span data-ar="180 دينار" data-en="180 JD">180 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="ريموت.png" alt="ريموت ذكي">
+      <h3 data-ar="ريموت ذكي" data-en="Smart Remote">ريموت ذكي</h3>
+      <p data-ar="سهل الاستخدام ومناسب للأجهزة الذكية" data-en="Easy to use and suitable for smart devices">سهل الاستخدام ومناسب للأجهزة الذكية</p>
+      <span data-ar="10 دينار" data-en="10 JD">10 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="سماعة منزل.png" alt="سماعة منزلية">
+      <h3 data-ar="سماعة منزلية" data-en="Home Speaker">سماعة منزلية</h3>
+      <p data-ar="صوت قوي وواضح للترفيه المنزلي" data-en="Powerful and clear sound for home entertainment">صوت قوي وواضح للترفيه المنزلي</p>
+      <span data-ar="55 دينار" data-en="55 JD">55 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="جهاز بث.png" alt="جهاز بث">
+      <h3 data-ar="جهاز بث" data-en="Streaming Device">جهاز بث</h3>
+      <p data-ar="مشاهدة سهلة للتطبيقات والمحتوى" data-en="Easy streaming for apps and content">مشاهدة سهلة للتطبيقات والمحتوى</p>
+      <span data-ar="25 دينار" data-en="25 JD">25 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="حامل شاشة.png" alt="حامل شاشة">
+      <h3 data-ar="حامل شاشة" data-en="TV Wall Mount">حامل شاشة</h3>
+      <p data-ar="تثبيت آمن ومرتب للتلفزيون" data-en="Safe and organized TV mounting">تثبيت آمن ومرتب للتلفزيون</p>
+      <span data-ar="15 دينار" data-en="15 JD">15 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="كابل HDMI.png" alt="كابل HDMI">
+      <h3 data-ar="كابل HDMI" data-en="HDMI Cable">كابل HDMI</h3>
+      <p data-ar="نقل صورة وصوت بجودة عالية" data-en="High-quality audio and video transfer">نقل صورة وصوت بجودة عالية</p>
+      <span data-ar="5 دينار" data-en="5 JD">5 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="بروجكتر.png" alt="بروجكتر">
+      <h3 data-ar="بروجكتر" data-en="Projector">بروجكتر</h3>
+      <p data-ar="مشاهدة كبيرة ومناسبة للعروض" data-en="Large display suitable for presentations">مشاهدة كبيرة ومناسبة للعروض</p>
+      <span data-ar="120 دينار" data-en="120 JD">120 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="ذراع العاب.png" alt="ذراع ألعاب">
+      <h3 data-ar="ذراع ألعاب" data-en="Game Controller">ذراع ألعاب</h3>
+      <p data-ar="تحكم مريح للألعاب والترفيه" data-en="Comfortable control for gaming and entertainment">تحكم مريح للألعاب والترفيه</p>
+      <span data-ar="22 دينار" data-en="22 JD">22 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="رسيفر.png" alt="رسيفر">
+      <h3 data-ar="رسيفر" data-en="Receiver">رسيفر</h3>
+      <p data-ar="استقبال قنوات بجودة واضحة" data-en="Receive channels with clear quality">استقبال قنوات بجودة واضحة</p>
+      <span data-ar="30 دينار" data-en="30 JD">30 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="نظام صوت.png" alt="نظام صوت">
+      <h3 data-ar="نظام صوت" data-en="Sound System">نظام صوت</h3>
+      <p data-ar="تجربة صوت محيط للمنزل" data-en="Surround sound experience for home">تجربة صوت محيط للمنزل</p>
+      <span data-ar="95 دينار" data-en="95 JD">95 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+    <div class="product-card">
+      <img src="عطر.png" alt="عطر فاخر">
+      <h3 data-ar="عطر فاخر" data-en="Luxury Perfume">عطر فاخر</h3>
+      <p data-ar="رائحة أنيقة وثابتة" data-en="Elegant and long-lasting scent">رائحة أنيقة وثابتة</p>
+      <span data-ar="25 دينار" data-en="25 JD">25 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="عطر 2.png" alt="عطر نسائي">
+      <h3 data-ar="عطر نسائي" data-en="Women Perfume">عطر نسائي</h3>
+      <p data-ar="رائحة ناعمة ومميزة" data-en="Soft and special scent">رائحة ناعمة ومميزة</p>
+      <span data-ar="20 دينار" data-en="20 JD">20 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="عطر رجالي.png" alt="عطر رجالي">
+      <h3 data-ar="عطر رجالي" data-en="Men Perfume">عطر رجالي</h3>
+      <p data-ar="ثبات طويل ورائحة قوية" data-en="Long-lasting and strong scent">ثبات طويل ورائحة قوية</p>
+      <span data-ar="30دينار" data-en="30 JD">30 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src=" عطر عود.png" alt="عطر عود">
+      <h3 data-ar=" عطر عود رجالي" data-en="Face Cream"> عطر عود رجالي</h3>
+      <p data-ar=" شموخ ورائحة جذابة " data-en="Daily skin hydration">  شموخ ورائحة جذابة </p>
+      <span data-ar="35 دينار" data-en="35 JD">35 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src=" عطر عود 2.png" alt="عطر عود 2 ">
+      <h3 data-ar=" عطر عود نسائي" data-en="Face Wash"> عطر عود نسائي</h3>
+      <p data-ar="  ثبات قوي ورائحة اقوى" data-en="Deep and fresh cleansing">  ثبات قوي ورائحة اقوى</p>
+      <span data-ar="20 دينار" data-en="20 JD">20 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="روج.png" alt="روج">
+      <h3 data-ar="روج" data-en="Lipstick">روج</h3>
+      <p data-ar="ألوان جميلة وثابتة" data-en="Beautiful and lasting colors">ألوان جميلة وثابتة</p>
+      <span data-ar="6 دينار" data-en="6 JD">6 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="ماسكارا.png" alt="ماسكارا">
+      <h3 data-ar="ماسكارا" data-en="Mascara">ماسكارا</h3>
+      <p data-ar="رموش أطول ومظهر جذاب" data-en="Longer lashes and attractive look">رموش أطول ومظهر جذاب</p>
+      <span data-ar="8 دينار" data-en="8 JD">8 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="سلسلة.png" alt="سلسلة">
+      <h3 data-ar=" سلسلة" data-en="Body Mist"> سلسلة</h3>
+      <p data-ar=" روقي ومظهر" data-en="Daily freshness and soft scent"> روقي ومظهر </p>
+      <span data-ar="6 دينار" data-en="6 JD">6 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="ربطة شعر.png" alt="ربطة شعر">
+      <h3 data-ar="ربطة شعر" data-en="Hand Cream">ربطة شعر</h3>
+      <p data-ar="جمال وجذابية" data-en="Softness and moisture">جمال وجذابية</p>
+      <span data-ar="2 دينار" data-en="2 JD">2 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="مزيل مكياج.png" alt="مزيل مكياج">
+      <h3 data-ar="مزيل مكياج" data-en="Makeup Remover">مزيل مكياج</h3>
+      <p data-ar="ينظف البشرة بلطف" data-en="Gently cleans the skin">ينظف البشرة بلطف</p>
+      <span data-ar="7 دينار" data-en="7 JD">7 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p data-ar="© 2026 جميع الحقوق محفوظة - مشروع جامعي" data-en="© 2026 All Rights Reserved - University Project">
+    © 2026 جميع الحقوق محفوظة - مشروع جامعي
+  </p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

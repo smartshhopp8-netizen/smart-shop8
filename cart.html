@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سلة المشتريات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="menu-btn" onclick="toggleMenu()">
+    <span>☰</span>
+    <p data-ar="القائمة" data-en="Menu">القائمة</p>
+  </div>
+
+  <h1 class="logo" data-ar="سلة المشتريات" data-en="Shopping Cart">سلة المشتريات</h1>
+
+  <div class="header-actions">
+    <button class="settings-btn" onclick="toggleSettings()">⚙️</button>
+    <a href="cart.html" class="cart-icon">🛒<span id="cart-count">0</span></a>
+  </div>
+</header>
+
+<div class="side-menu" id="sideMenu">
+  <button class="close-btn" onclick="toggleMenu()">×</button>
+  <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+  <a href="beauty.html" data-ar="المواد الغذائية " data-en="Beauty & Perfumes"> المواد الغذائية  </a>
+  <a href="watches.html" data-ar="الخضار والفواكة" data-en="Watches">الخضار والفواكة </a>
+  <a href="computer.html" data-ar=" السناكات والمشروبات" data-en=" السناكات والمشروبات "> </a>
+  <a href="iphone.html" data-ar=" مجمدات" data-en="مجمدات  "> </a>
+  <a href="tv.html" data-ar=" منتجات التنظيف" data-en="TVs & Entertainment">منتجات التنظيف \</a>
+  <a href="care.html" data-ar="  العناية الشخصية " data-en="Personal Care">العناية الشخصية  </a>
+  <a href="emergency.html" data-ar="  منتجات طارئة  " data-en="Personal Care"> منتجات طارئة  </a>
+</div>
+
+<div class="settings-menu" id="settingsMenu">
+  <button class="close-btn" onclick="toggleSettings()">×</button>
+
+  <h2 data-ar="الإعدادات" data-en="Settings">الإعدادات</h2>
+
+  <label data-ar="اللغة" data-en="Language">اللغة</label>
+  <select onchange="changeLanguage(this.value)">
+    <option value="ar">العربية</option>
+    <option value="en">English</option>
+  </select>
+
+  <label data-ar="المظهر" data-en="Theme">المظهر</label>
+  <button onclick="toggleDarkMode()" data-ar="تبديل الوضع الليلي" data-en="Toggle Dark Mode">تبديل الوضع الليلي</button>
+
+  <label data-ar="حجم الخط" data-en="Font Size">حجم الخط</label>
+  <div class="font-options">
+    <button onclick="setFont('small')" data-ar="صغير" data-en="Small">صغير</button>
+    <button onclick="setFont('normal')" data-ar="عادي" data-en="Normal">عادي</button>
+    <button onclick="setFont('large')" data-ar="كبير" data-en="Large">كبير</button>
+  </div>
+</div>
+
+<section class="cart-page">
+  <h2 data-ar="المنتجات المختارة" data-en="Selected Products">المنتجات المختارة</h2>
+
+  <div id="cart-items"></div>
+
+  <button class="clear-cart" onclick="clearCart()" data-ar="إفراغ السلة" data-en="Clear Cart">إفراغ السلة</button>
+</section>
+
+<script src="script.js"></script>
+
+<script>
+  function currentLang() {
+    return localStorage.getItem("language") || "ar";
+  }
+
+  function getNumberFromPrice(priceText) {
+    return parseFloat(priceText.replace(/[^\d.]/g, ""));
+  }
+
+  function displayCart() {
+    let lang = currentLang();
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let cartItems = document.getElementById("cart-items");
+
+    if (cart.length === 0) {
+      cartItems.innerHTML = `
+        <p class="empty-cart">
+          ${lang === "ar" ? "السلة فارغة حاليًا" : "Your cart is currently empty"}
+        </p>
+        <h3 class="cart-total">
+          ${lang === "ar" ? "المجموع الكلي: 0 دينار" : "Total: 0 JD"}
+        </h3>
+      `;
+      return;
+    }
+
+    let total = 0;
+    cartItems.innerHTML = "";
+
+    cart.forEach(function(product, index) {
+      let price = getNumberFromPrice(product.price);
+      let quantity = product.quantity || 1;
+      total += price * quantity;
+
+      cartItems.innerHTML += `
+        <div class="cart-item">
+          <img src="${product.image}" alt="${product.name}">
+
+          <div class="cart-info">
+            <h3>${product.name}</h3>
+            <p>${lang === "ar" ? "السعر:" : "Price:"} ${product.price}</p>
+
+            <div class="quantity-box">
+              <button onclick="decreaseQuantity(${index})">-</button>
+              <span>${quantity}</span>
+              <button onclick="increaseQuantity(${index})">+</button>
+            </div>
+          </div>
+
+          <button class="delete-item" onclick="deleteItem(${index})">🗑️</button>
+        </div>
+      `;
+    });
+
+    cartItems.innerHTML += `
+      <h3 class="cart-total">
+        ${lang === "ar" ? "المجموع الكلي:" : "Total:"} ${total} ${lang === "ar" ? "دينار" : "JD"}
+      </h3>
+    `;
+  }
+
+  function increaseQuantity(index) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart[index].quantity = (cart[index].quantity || 1) + 1;
+    localStorage.setItem("cart", JSON.stringify(cart));
+    displayCart();
+    updateCartCount();
+  }
+
+  function decreaseQuantity(index) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if ((cart[index].quantity || 1) > 1) {
+      cart[index].quantity--;
+    } else {
+      cart.splice(index, 1);
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    displayCart();
+    updateCartCount();
+  }
+
+  function deleteItem(index) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    displayCart();
+    updateCartCount();
+  }
+
+  function clearCart() {
+    localStorage.removeItem("cart");
+    displayCart();
+    updateCartCount();
+  }
+
+  displayCart();
+</script>
+
+</body>
+</html>

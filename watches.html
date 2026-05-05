@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الخضار والفواكة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+<style>
+  .product-grid .sub-category-title {
+    grid-column: 1 / -1;
+    width: 100%;
+    text-align: center;
+    margin: 25px auto 15px;
+  }
+
+  .product-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    border-radius: 18px;
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="menu-btn" onclick="toggleMenu()">
+    <span>☰</span>
+    <p data-ar="القائمة" data-en="Menu">القائمة</p>
+  </div>
+
+  <h1 class="logo" data-ar="الخضار والفواكة" data-en="Watches">الخضار والفواكة</h1>
+
+  <div class="header-actions">
+    <button class="settings-btn" onclick="toggleSettings()">⚙️</button>
+    <a href="cart.html" class="cart-icon">🛒<span id="cart-count">0</span></a>
+  </div>
+</header>
+
+<div class="side-menu" id="sideMenu">
+  <button class="close-btn" onclick="toggleMenu()">×</button>
+  <a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+  <a href="beauty.html" data-ar="المواد الغذائية " data-en="Beauty & Perfumes"> المواد الغذائية  </a>
+  <a href="watches.html" data-ar="الخضار والفواكة" data-en="Watches">الخضار والفواكة </a>
+  <a href="computer.html" data-ar=" السناكات والمشروبات" data-en=" السناكات والمشروبات ">السناكات والمشروبات </a>
+  <a href="iphone.html" data-ar=" مجمدات" data-en="مجمدات  "> مجمدات</a>
+  <a href="tv.html" data-ar=" منتجات التنظيف" data-en="TVs & Entertainment">منتجات التنظيف \</a>
+  <a href="care.html" data-ar="  العناية الشخصية " data-en="Personal Care">العناية الشخصية  </a>
+  <a href="emergency.html" data-ar="  منتجات طارئة  " data-en="Personal Care"> منتجات طارئة  </a>
+</div>
+
+<div class="settings-menu" id="settingsMenu">
+  <button class="close-btn" onclick="toggleSettings()">×</button>
+
+  <h2 class="sub-category-title" data-ar="الإعدادات" data-en="Settings">الإعدادات</h2>
+
+  <label data-ar="اللغة" data-en="Language">اللغة</label>
+  <select onchange="changeLanguage(this.value)">
+    <option value="ar">العربية</option>
+    <option value="en">English</option>
+  </select>
+
+  <label data-ar="المظهر" data-en="Theme">المظهر</label>
+  <button onclick="toggleDarkMode()" data-ar="تبديل الوضع الليلي" data-en="Toggle Dark Mode">تبديل الوضع الليلي</button>
+
+  <label data-ar="حجم الخط" data-en="Font Size">حجم الخط</label>
+  <div class="font-options">
+    <button onclick="setFont('small')" data-ar="صغير" data-en="Small">صغير</button>
+    <button onclick="setFont('normal')" data-ar="عادي" data-en="Normal">عادي</button>
+    <button onclick="setFont('large')" data-ar="كبير" data-en="Large">كبير</button>
+  </div>
+</div>
+
+<section class="category">
+  <div class="product-grid">
+
+    <h2 class="sub-category-title" data-ar="  الخضار" data-en="Watches Products"> الخضار </h2>
+
+    <div class="product-card">
+      <img src=" بندورة.png" alt=" بندورة">
+      <h3 data-ar=" بندورة" data-en="Leather Watch">بندورة </h3>
+      <span data-ar="0.60 دينار" data-en="0.60 JD">0.60 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src=" خيار.png" alt="خيار">
+      <h3 data-ar=" خيار" data-en="Smart Watch">خيار</h3>
+      <span data-ar="0.65 دينار" data-en="0.65 JD">0.65 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="ليمون.png" alt=" ليمون">
+      <h3 data-ar=" ليمون " data-en="Sport Watch"> ليمون</h3>
+      <span data-ar="0.85 دينار" data-en="0.85 JD">0.85 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="بطاطا.png" alt="بطاطا">
+      <h3 data-ar="بطاطا" data-en="Metal Watch">بطاطا </h3>
+      <span data-ar="0.75 دينار" data-en="0.75 JD">0.75 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src="بصل.png" alt="بصل">
+      <h3 data-ar="بصل" data-en="Gold Watch">بصل </h3>
+      <span data-ar="0.55 دينار" data-en="0.55 JD">0.55 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+    <h2 class="sub-category-title" data-ar="  الفواكة" data-en="Watches Products"> الفواكة </h2>
+
+    <div class="product-card">
+      <img src=" تفاح.png" alt="تفاح ">
+      <h3 data-ar="تفاح " data-en="Women Watch">تفاح </h3>
+      <span data-ar="1.50 دينار" data-en="1.50 JD">1.50 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src=" موز.png" alt="موز ">
+      <h3 data-ar="موز " data-en="Men Watch">موز </h3>
+      <span data-ar="1.20 دينار" data-en="1.20 JD">1.20 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src=" عنب.png" alt="عنب ">
+      <h3 data-ar="عنب " data-en="Kids Watch">عنب </h3>
+      <span data-ar="2 دينار" data-en="2 JD">2 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src=" خوخ.png" alt="خوخ ">
+      <h3 data-ar="خوخ " data-en="Digital Watch">خوخ </h3>
+      <span data-ar="1.50 دينار" data-en="1.50 JD">1.50 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+    <div class="product-card">
+      <img src=" برتقال.png" alt="برتقال ">
+      <h3 data-ar=" برتقال" data-en="Luxury Watch">برتقال </h3>
+      <span data-ar="1.30 دينار" data-en="1.30 JD">1.30 دينار</span>
+      <button onclick="addToCart(this)" data-ar="إضافة إلى السلة" data-en="Add to Cart">إضافة إلى السلة</button>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p data-ar="© 2026 جميع الحقوق محفوظة - مشروع جامعي" data-en="© 2026 All Rights Reserved - University Project">
+    © 2026 جميع الحقوق محفوظة - مشروع جامعي
+  </p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
